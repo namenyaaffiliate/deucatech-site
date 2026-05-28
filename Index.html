@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deucatech Computers Limited | Professional ICT Solutions Mombasa</title>
+    <style>
+        /* --- CORRECTED BRAND COLOR PALETTE (From Deucatech_Computers_Letterhead (1).docx Footer) --- */
+        :root {
+            --brand-blue: #1A237E;     /* Deep Blue from text & logo */
+            --charcoal-dark: #263238;  /* Technical Dark/Charcoal from footer structure */
+            --pure-white: #FFFFFF;     /* Base background */
+            --light-bg: #ECEFF1;       /* Soft technical gray for alternating sections */
+            --text-main: #37474F;      /* Clean, readable dark gray body text */
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--pure-white);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            color: var(--brand-blue);
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            background-color: var(--pure-white);
+            border-bottom: 2px solid var(--light-bg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Verbatim reference to bETTER-LOGO.png */
+        .logo-img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--charcoal-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--brand-blue);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(236,239,241,0.9)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1920') no-repeat center center/cover;
+            padding: 110px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin: 0 auto 35px auto;
+            color: var(--text-main);
+        }
+
+        /* --- BUTTON STYLES --- */
+        .btn {
+            display: inline-block;
+            background-color: var(--brand-blue);
+            color: var(--pure-white);
+            padding: 12px 32px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #0d134a;
+            transform: translateY(-1px);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: 80px 0;
+            text-align: center;
+            background-color: var(--pure-white);
+        }
+
+        .section-title {
+            font-size: 2.1rem;
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background-color: var(--brand-blue);
+        }
+
+        .section-subtitle {
+            color: var(--text-main);
+            margin-bottom: 50px;
+            font-size: 1.05rem;
+            opacity: 0.8;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--pure-white);
+            padding: 40px 30px;
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border: 1px solid #E0E0E0;
+            border-top: 4px solid var(--brand-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .service-icon {
+            font-size: 2.3rem;
+            color: var(--brand-blue);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.35rem;
+            color: var(--charcoal-dark);
+        }
+
+        /* --- ABOUT BRIEF SECTION --- */
+        .about-brief {
+            background-color: var(--light-bg);
+            padding: 80px 0;
+        }
+
+        .about-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.1rem;
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        /* --- FOOTER (Matches Deucatech_Computers_Letterhead (1).docx metadata) --- */
+        footer {
+            background-color: var(--charcoal-dark);
+            color: var(--pure-white);
+            padding: 60px 0 25px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            color: var(--pure-white);
+            font-weight: 600;
+        }
+
+        .footer-col p, .footer-col ul {
+            color: #B0BEC5;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: #B0BEC5;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--pure-white);
+        }
+
+        .contact-link {
+            color: #B0BEC5;
+            text-decoration: none;
+        }
+
+        .contact-link:hover {
+            color: var(--pure-white);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #37474F;
+            font-size: 0.85rem;
+            color: #90A4AE;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <img src="bETTER-LOGO.png" alt="Deucatech Computers Limited Logo" class="logo-img">
+                <div class="brand-name">Deucatech</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Deucatech Computers Limited</h1>
+            <p>Reliable technical support, high-end computer sales, and advanced ICT infrastructure setups tailored for public and private enterprise networks in Mombasa.</p>
+            <a href="#contact" class="btn">Connect With Us</a>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Corporate Specializations</h2>
+            <p class="section-subtitle">Comprehensive systems deployment and technical hardware provisioning.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Computer Sales</h3>
+                    <p>Supplying elite computer systems, specialized operational hardware, and tailored technical software licenses built for commercial performance.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Infrastructure Configurations</h3>
+                    <p>Designing robust commercial network pathways, server management policies, and comprehensive data security frameworks.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛠️</div>
+                    <h3>Technical Support</h3>
+                    <p>Deploying scheduled preventative maintenance protocols and continuous live troubleshooting architectures to protect operational efficiency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT BRIEF SECTION -->
+    <section id="about" class="about-brief">
+        <div class="container">
+            <div class="about-text">
+                <h2>Corporate Profile</h2>
+                <p>Incorporated on August 26, 2025, Deucatech Computers Limited operates as a premium technical systems integrator within the coastal region. We focus heavily on infrastructure configuration, technical consulting, and dependable hardware lifecycles.</p>
+                <p>Our structures bridge strict regulatory alignment with skilled operational execution, allowing us to seamlessly execute high-level corporate agreements and public institution contracts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Deucatech Computers Ltd.</h4>
+                    <p>Delivering premier computer sales, hardware configurations, and robust enterprise-level technology integrations.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#home">Home Dashboard</a></li>
+                        <li><a href="#services">Specializations</a></li>
+                        <li><a href="#about">Corporate Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Mombasa HQ Contact</h4>
+                    <ul>
+                        <li><strong>Region:</strong> Mombasa, Kenya</li>
+                        <li><strong>Line 1:</strong> <a href="tel:+254721436635" class="contact-link">+254 721 436 635</a></li>
+                        <li><strong>Line 2:</strong> <a href="tel:+254728709037" class="contact-link">+254 728 709 037</a></li>
+                        <li><strong>Email:</strong> <a href="mailto:Eucabetharasa@gmail.com" class="contact-link">Eucabetharasa@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Deucatech Computers Limited. All Rights Reserved. Reg No: PVT-DLUPBL2Y</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
